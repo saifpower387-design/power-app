@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>POWER</title>
+<style>
+body {
+    font-family: Arial;
+    background: #0f172a;
+    color: white;
+    text-align: center;
+    padding-top: 80px;
+}
+form {
+    background: #1e293b;
+    width: 400px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 15px;
+}
+input, textarea, select {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: none;
+}
+button {
+    background: #38bdf8;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    border-radius: 8px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<h1>POWER 💉</h1>
+
+<form method="POST" action="/submit">
+    <label>نوع الطلب</label>
+    <select name="type">
+        <option>شكوى</option>
+        <option>اقتراح</option>
+    </select>
+
+    <label>التفاصيل</label>
+    <textarea name="details" rows="4"></textarea>
+
+    <label>
+        <input type="checkbox" name="anonymous" value="نعم">
+        إرسال كمجهول
+    </label>
+
+    <button type="submit">إرسال الآن</button>
+</form>
+
+</body>
+</html>

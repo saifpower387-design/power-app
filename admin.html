@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>POWER - لوحة التحكم</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #0f172a;
+    color: white;
+    padding: 30px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #38bdf8;
+}
+
+.card {
+    background: #1e293b;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.small {
+    font-size: 12px;
+    opacity: 0.7;
+}
+</style>
+</head>
+
+<body>
+
+<h1>لوحة تحكم POWER</h1>
+
+<div id="messages"></div>
+
+<script>
+
+let password = prompt("ادخل كلمة المرور:");
+
+if(password !== "1234"){
+    alert("كلمة مرور خاطئة ❌");
+    document.body.innerHTML = "";
+} else {
+
+    let messages = JSON.parse(localStorage.getItem("powerMessages")) || [];
+    let container = document.getElementById("messages");
+
+    if(messages.length === 0){
+        container.innerHTML = "<p>لا يوجد رسائل حالياً</p>";
+    }
+
+    messages.forEach(msg => {
+        container.innerHTML += `
+            <div class="card">
+                <p><strong>النوع:</strong> ${msg.type}</p>
+                <p><strong>التفاصيل:</strong> ${msg.details}</p>
+                <p><strong>مرسل كمجهول:</strong> ${msg.anonymous ? "نعم" : "لا"}</p>
+                <p class="small">${msg.date}</p>
+            </div>
+        `;
+    });
+}
+
+</script>
+
+</body>
+</html>
